@@ -1,0 +1,29 @@
+from math import gcd
+
+class Solution:
+    def nthUglyNumber(self, n, a, b, c):
+        def lcm(x, y):
+            return x * y // gcd(x, y)
+
+        ab = lcm(a, b)
+        ac = lcm(a, c)
+        bc = lcm(b, c)
+        abc = lcm(ab, c)
+
+        lo, hi = 1, 2000000000
+        while lo < hi:
+            mid = (lo + hi) // 2
+            cnt = (
+                mid // a
+                + mid // b
+                + mid // c
+                - mid // ab
+                - mid // ac
+                - mid // bc
+                + mid // abc
+            )
+            if cnt >= n:
+                hi = mid
+            else:
+                lo = mid + 1
+        return lo
